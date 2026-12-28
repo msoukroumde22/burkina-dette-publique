@@ -19,7 +19,7 @@ Les emprunts bruts sont plus élevés sous Ibrahim Traoré. La dette a plus augm
 
 ![Prêts extérieurs signés](resultats/prets_signes.png)
 
-**Données.** Trésor du Burkina Faso, FMI, Banque mondiale. Le script télécharge les deux dernières. Les chiffres du Trésor pour 2024 et 2025 viennent d'extraits des bulletins et de la presse, et restent à confirmer.
+**Données.** Trésor du Burkina Faso, FMI, Banque mondiale. Le script télécharge les deux dernières, les chiffres du Trésor sont dans `data/tresor.csv`. Les chiffres du Trésor pour 2024 et 2025 viennent d'extraits des bulletins et de la presse, et restent à confirmer.
 
 **Limite.** Ces moyennes décrivent deux périodes. Elles ne mesurent pas l'effet propre de chaque président.
 

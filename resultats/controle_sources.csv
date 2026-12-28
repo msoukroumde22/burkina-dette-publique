@@ -1,4 +1,4 @@
-"annee","dette_pib_tresor","dette_pib_fmi","ecart_fmi_tresor","ext_tresor_musd","ext_banque_mondiale_musd"
+"annee","tresor","fmi","ecart","ext_tresor","ext_bm"
 2016,32.3,32.9,0.6,NA,2793.9
 2017,33.4,33.9,0.5,NA,3139.8
 2018,37.7,38.1,0.4,NA,3302.5
