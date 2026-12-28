@@ -121,6 +121,7 @@ g1 <- ggplot(d16, aes(annee, prets_signes, fill = periode)) +
   geom_text(aes(label = round(prets_signes)), vjust = -0.5, size = 3.6) +
   scale_fill_manual(values = c("#1f5a94", "#b5b5b5", "#d9722e")) +
   scale_x_continuous(breaks = 2016:2025) +
+  scale_y_continuous(expand = expansion(c(0.05, 0.1))) +
   labs(title = "Prêts extérieurs signés chaque année", subtitle = "Millions de dollars courants",
        x = NULL, y = NULL, caption = "Source : Banque mondiale, International Debt Statistics")
 print(g1)
@@ -133,13 +134,13 @@ g2 <- ggplot(compo, aes(annee, val, fill = type)) +
   scale_fill_manual(values = c("#1f5a94", "#d9722e")) +
   scale_x_continuous(breaks = 2016:2025) +
   labs(title = "Encours de la dette, en milliards de FCFA", x = NULL, y = NULL,
-       caption = "Source : Trésor du Burkina Faso. Dette envers le FMI classée en extérieure jusqu'en 2018, en intérieure ensuite.")
+       caption = "Source : Trésor du Burkina Faso.\nDette envers le FMI classée en extérieure jusqu'en 2018, en intérieure ensuite.")
 print(g2)
 ggsave("resultats/encours.png", g2, width = 9, height = 5.2, dpi = 150, bg = "white")
 
 g3 <- ggplot(d, aes(annee)) +
   annotate("rect", xmin = 2021.5, xmax = 2022.5, ymin = -Inf, ymax = Inf, alpha = 0.12) +
-  annotate("text", x = c(2018, 2022, 2024), y = 66, label = c("Roch Kaboré", "Transition", "Ibrahim Traoré")) +
+  annotate("text", x = c(2018, 2022, 2024), y = 66, label = c("Roch Kaboré", "Transition", "Ibrahim Traoré"), size = 3.8) +
   geom_line(aes(y = ratio_fmi, colour = "FMI"), linewidth = 1.1) +
   geom_point(aes(y = ratio_fmi, colour = "FMI"), size = 2.4) +
   geom_line(data = d16, aes(y = ratio, colour = "Trésor et Banque mondiale"), linewidth = 1.1) +
@@ -171,9 +172,9 @@ g4 <- ggplot(evol, aes(x, val)) +
   facet_wrap(~mesure, ncol = 1, scales = "free_y") +
   scale_fill_manual(values = c("#1f5a94", "#808080", "#d9722e")) +
   scale_x_continuous(breaks = 2016:2026, labels = paste("fin", 2015:2025)) +
-  scale_y_continuous(limits = c(0, NA), expand = expansion(c(0, 0.16))) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(c(0, 0.25))) +
   labs(title = "Évolution de la dette publique du Burkina Faso", x = NULL, y = NULL,
-       caption = "Sources : Trésor du Burkina Faso, FMI. Point blanc : encours de 2015 estimé à partir du ratio du FMI.") +
+       caption = "Sources : Trésor du Burkina Faso, FMI.\nPoint blanc : encours de 2015 estimé à partir du ratio du FMI.") +
   theme(strip.text = element_text(face = "bold", hjust = 0), axis.text.x = element_text(size = 9))
 print(g4)
 ggsave("resultats/evolution_dette.png", g4, width = 9, height = 7.2, dpi = 150, bg = "white")
