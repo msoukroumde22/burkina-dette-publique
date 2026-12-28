@@ -13,6 +13,12 @@ Combien l'État a-t-il emprunté sous Roch Kaboré et sous Ibrahim Traoré, par 
 
 Les emprunts bruts sont plus élevés sous Ibrahim Traoré. La dette a plus augmenté par rapport au PIB sous Roch Kaboré.
 
+![Dette en % du PIB selon deux sources](resultats/dette_pib.png)
+
+![Dette intérieure et extérieure](resultats/encours.png)
+
+![Prêts extérieurs signés](resultats/prets_signes.png)
+
 **Données.** Trésor du Burkina Faso, FMI, Banque mondiale. Le script télécharge les deux dernières. Les chiffres du Trésor pour 2024 et 2025 viennent d'extraits des bulletins et de la presse, et restent à confirmer.
 
 **Limite.** Ces moyennes décrivent deux périodes. Elles ne mesurent pas l'effet propre de chaque président.
