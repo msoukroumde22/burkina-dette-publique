@@ -38,7 +38,11 @@ d$ratio_fmi <- fmi("GGXWDG_NGDP")
 
 # bulletins du trésor, saisis à la main
 # attention, la dette FMI passe en dette intérieure à partir de 2019
-tresor <- read.csv("data/tresor.csv", encoding = "UTF-8")
+fichier <- "data/tresor.csv"
+if (!file.exists(fichier)) {
+  fichier <- "https://raw.githubusercontent.com/msoukroumde22/burkina-dette-publique/main/data/tresor.csv"
+}
+tresor <- read.csv(fichier, encoding = "UTF-8")
 d <- merge(d, tresor, all.x = TRUE)
 
 d$dette <- d$dette_ext + d$dette_int
@@ -79,7 +83,7 @@ tab <- data.frame(
              "Hausse nette de la dette (milliards FCFA)", "Hausse nette (milliards FCFA de 2025)",
              "Hausse nette (% du PIB)"),
   kabore = tab[, 1], traore = tab[, 2])
-tab
+print(tab)
 write.csv(tab, "resultats/comparaison.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
 # si on prend seulement les 3 dernières années pleines de chacun
@@ -90,14 +94,14 @@ trois <- data.frame(
   kabore_2019_2021 = c(mean(d$tirages[K3]), mean(100 * d$tirages[K3] / d$pib[K3]), mean(d$hausse[K3])),
   traore_2023_2025 = c(mean(d$tirages[Tr3]), mean(100 * d$tirages[Tr3] / d$pib[Tr3]), mean(d$hausse[Tr3])))
 trois[, 2:3] <- round(trois[, 2:3], 1)
-trois
+print(trois)
 write.csv(trois, "resultats/trois_dernieres_annees.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
 # est-ce que les sources disent la même chose ?
 verif <- data.frame(annee = d$annee, tresor = d$ratio, fmi = d$ratio_fmi, ecart = d$ratio_fmi - d$ratio,
                     ext_tresor = d$dette_ext * 1000 / d$taux_fin, ext_bm = d$dette_ext_bm)
 verif <- round(verif[verif$annee > 2015, ], 1)
-verif
+print(verif)
 write.csv(verif, "resultats/controle_sources.csv", row.names = FALSE)
 
 
@@ -112,26 +116,28 @@ d$periode[d$annee == 2022] <- "Transition"
 d$periode <- factor(d$periode, levels = c("Roch Kaboré", "Transition", "Ibrahim Traoré"))
 d16 <- d[d$annee > 2015, ]
 
-ggplot(d16, aes(annee, prets_signes, fill = periode)) +
+g1 <- ggplot(d16, aes(annee, prets_signes, fill = periode)) +
   geom_col(width = 0.7) +
   geom_text(aes(label = round(prets_signes)), vjust = -0.5, size = 3.6) +
   scale_fill_manual(values = c("#1f5a94", "#b5b5b5", "#d9722e")) +
   scale_x_continuous(breaks = 2016:2025) +
   labs(title = "Prêts extérieurs signés chaque année", subtitle = "Millions de dollars courants",
        x = NULL, y = NULL, caption = "Source : Banque mondiale, International Debt Statistics")
-ggsave("resultats/prets_signes.png", width = 9, height = 5.2, dpi = 150, bg = "white")
+print(g1)
+ggsave("resultats/prets_signes.png", g1, width = 9, height = 5.2, dpi = 150, bg = "white")
 
 compo <- rbind(data.frame(annee = d16$annee, type = "Dette extérieure", val = d16$dette_ext),
                data.frame(annee = d16$annee, type = "Dette intérieure", val = d16$dette_int))
-ggplot(compo, aes(annee, val, fill = type)) +
+g2 <- ggplot(compo, aes(annee, val, fill = type)) +
   geom_col(width = 0.7) +
   scale_fill_manual(values = c("#1f5a94", "#d9722e")) +
   scale_x_continuous(breaks = 2016:2025) +
   labs(title = "Encours de la dette, en milliards de FCFA", x = NULL, y = NULL,
        caption = "Source : Trésor du Burkina Faso. Dette envers le FMI classée en extérieure jusqu'en 2018, en intérieure ensuite.")
-ggsave("resultats/encours.png", width = 9, height = 5.2, dpi = 150, bg = "white")
+print(g2)
+ggsave("resultats/encours.png", g2, width = 9, height = 5.2, dpi = 150, bg = "white")
 
-ggplot(d, aes(annee)) +
+g3 <- ggplot(d, aes(annee)) +
   annotate("rect", xmin = 2021.5, xmax = 2022.5, ymin = -Inf, ymax = Inf, alpha = 0.12) +
   annotate("text", x = c(2018, 2022, 2024), y = 66, label = c("Roch Kaboré", "Transition", "Ibrahim Traoré")) +
   geom_line(aes(y = ratio_fmi, colour = "FMI"), linewidth = 1.1) +
@@ -143,7 +149,8 @@ ggplot(d, aes(annee)) +
   ylim(0, 68) +
   labs(title = "Dette publique en % du PIB : deux sources qui concordent", x = NULL, y = NULL,
        caption = "Sources : FMI ; bulletins du Trésor burkinabè rapportés au PIB de la Banque mondiale")
-ggsave("resultats/dette_pib.png", width = 9, height = 5.2, dpi = 150, bg = "white")
+print(g3)
+ggsave("resultats/dette_pib.png", g3, width = 9, height = 5.2, dpi = 150, bg = "white")
 
 # courbe d'évolution, les points sont placés en fin d'année (fin 2015 = 2016 sur l'axe)
 evol <- rbind(data.frame(x = d$annee + 1, val = d$dette, mesure = "Encours (milliards de FCFA)"),
@@ -154,7 +161,7 @@ evol$lab <- ifelse(evol$val > 100, format(round(evol$val), big.mark = " ", trim 
 pouvoir <- data.frame(debut = c(2016, 2022.07, 2022.75), fin = c(2022.07, 2022.75, 2026),
                       nom = factor(1:3, labels = c("Roch Kaboré", "P.-H. Damiba", "Ibrahim Traoré")))
 
-ggplot(evol, aes(x, val)) +
+g4 <- ggplot(evol, aes(x, val)) +
   geom_rect(data = pouvoir, aes(xmin = debut, xmax = fin, ymin = -Inf, ymax = Inf, fill = nom),
             inherit.aes = FALSE, alpha = 0.16) +
   geom_line(linewidth = 1.2) +
@@ -168,4 +175,8 @@ ggplot(evol, aes(x, val)) +
   labs(title = "Évolution de la dette publique du Burkina Faso", x = NULL, y = NULL,
        caption = "Sources : Trésor du Burkina Faso, FMI. Point blanc : encours de 2015 estimé à partir du ratio du FMI.") +
   theme(strip.text = element_text(face = "bold", hjust = 0), axis.text.x = element_text(size = 9))
-ggsave("resultats/evolution_dette.png", width = 9, height = 7.2, dpi = 150, bg = "white")
+print(g4)
+ggsave("resultats/evolution_dette.png", g4, width = 9, height = 7.2, dpi = 150, bg = "white")
+
+# les images sont aussi enregistrées ici
+cat("Graphiques enregistrés dans", normalizePath("resultats"), "\n")
