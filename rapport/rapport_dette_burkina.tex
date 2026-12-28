@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage[a4paper,top=2.8cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=28pt,headsep=14pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.1}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{4pt}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Rapport d'étude}}
+\fancyhead[R]{Marcel \textsc{Soukroumde}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{6cm}
+  {\Large\textsc{Rapport d'étude}\par}
+  \vspace{1.2cm}
+  {\LARGE\bfseries L'endettement public du Burkina Faso sous Roch Marc Christian Kaboré et Ibrahim Traoré : une comparaison par année de pouvoir\par}
+  \vspace{1.5cm}
+  {\large Marcel \textsc{Soukroumde}\footnote{\href{mailto:msoukroumde8@gmail.com}{msoukroumde8@gmail.com}}\par}
+  \vfill
+  {\large Décembre 2026\par}
+\end{titlepage}
+
+\section{Question et résultat principal}
+
+Quel président a le plus emprunté, une fois la durée de son pouvoir prise en compte ? Par année de pouvoir, l'État a emprunté davantage sous Ibrahim Traoré : environ 1\,718 milliards de FCFA par an, contre 1\,081 milliards sous Roch Kaboré. Une partie croissante de ces sommes sert toutefois à rembourser d'anciennes dettes. La dette elle-même augmente presque au même rythme en valeur : 660 milliards par an contre 633.
+
+Le classement s'inverse quand on tient compte de la taille de l'économie. La hausse annuelle de la dette représente 6,6~\% du PIB sous Roch Kaboré et 4,7~\% sous Ibrahim Traoré. La première mesure porte sur l'argent emprunté, la seconde sur le poids ajouté à l'économie.
+
+Ces moyennes cachent une forte accélération sous Roch Kaboré. Entre 2019 et 2021, l'État empruntait déjà 1\,697 milliards par an, presque autant qu'entre 2023 et 2025 (1\,723 milliards).
+
+\section{Données et méthode}
+
+Le rapport porte sur la dette de l'administration centrale. L'encours et les emprunts de l'année viennent des bulletins du Trésor burkinabè \citep{tresor2022,tresor2024,tresor2025,tresor2026}. Les prêts extérieurs signés viennent de la Banque mondiale \citep{bm2026}. Les ratios au PIB et le solde budgétaire viennent du FMI \citep{fmi2026weo}. Les montants hors inflation sont exprimés en FCFA de 2025, à l'aide de l'indice des prix à la consommation.
+
+Roch Kaboré a gouverné du 29 décembre 2015 au 24 janvier 2022, soit 6,07 ans. Pour Ibrahim Traoré, la période va du 30 septembre 2022 à la fin de 2025, dernière année disponible, soit 3,25 ans. L'année 2022 est répartie au prorata des jours, et la part de Paul-Henri Sandaogo Damiba est exclue de la comparaison. La dette de fin 2015, absente des bulletins consultés, est estimée à 2\,190 milliards de FCFA à partir du ratio du FMI (31,3~\% du PIB).
+
+Deux notions sont distinguées. Les \textbf{emprunts bruts} regroupent tout l'argent emprunté dans l'année, y compris pour rembourser des dettes arrivées à échéance. La \textbf{hausse nette} est la variation de l'encours d'une fin d'année à l'autre.
+
+Trois contrôles ont été faits. L'écart entre le ratio du FMI et celui que je calcule à partir du Trésor ne dépasse pas 1,7 point de PIB entre 2016 et 2025. Convertie au taux de fin d'année, la dette extérieure du Trésor s'écarte de moins de 3~\% de celle de la Banque mondiale en 2021, 2024 et 2025, hors crédits du FMI. Enfin, les prêts extérieurs signés en 2021 sont identiques dans les deux sources, à environ 1\,276 millions de dollars.
+
+Le Trésor a changé de méthode dans ses bulletins de 2024 : la dette envers le FMI y est classée en dette intérieure, avec un recalcul à partir de 2019. La répartition entre dette intérieure et extérieure n'est donc pas comparable avant et après cette date. Le total ne change pas.
+
+\section{Résultats}
+
+\subsection{Évolution de la dette}
+
+L'encours passe de 2\,459 milliards de FCFA fin 2016 à 5\,986 milliards fin 2021, puis de 6\,736 milliards fin 2022 à 8\,693 milliards fin 2025. La courbe monte sans interruption en valeur (figure~\ref{fig:evolution}). La hausse s'accélère à partir de 2020, ralentit en 2023, puis reprend en 2024.
+
+En part du PIB, le profil est différent. Le ratio passe de 31,3~\% fin 2015 à 55,5~\% fin 2021. Il culmine à 59,2~\% fin 2022, puis redescend à 53,2~\% fin 2025.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{evolution_dette.png}
+  \caption{Évolution de la dette publique, fin 2015 à fin 2025}
+  \label{fig:evolution}
+\end{figure}
+
+La composition change aussi. Avec la nouvelle classification, la dette intérieure devient majoritaire en 2020 et atteint 60~\% du total fin 2025 (figure~\ref{fig:encours}). Avec l'ancienne, elle le devenait en 2021.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{encours.png}
+  \caption{Composition de la dette publique, 2016 à 2025}
+  \label{fig:encours}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dette publique et emprunts par année}
+  \label{tab:annees}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Année & Encours & Emprunts bruts & Part intérieure & Dette, FMI & Prêts signés \\
+          & \multicolumn{2}{c}{(milliards FCFA)} & (\%) & (\% du PIB) & (millions USD) \\
+    \midrule
+    2016 & 2\,459 & 336 & 29,7 & 32,9 & 494 \\
+    2017 & 2\,736 & 467 & 37,4 & 33,9 & 693 \\
+    2018 & 3\,327 & 561 & 43,8 & 38,1 & 772 \\
+    2019 & 3\,952 & 1\,128 & 48,4 & 41,7 & 863 \\
+    2020 & 4\,765 & 1\,739 & 53,0 & 45,0 & 772 \\
+    2021 & 5\,986 & 2\,223 & 56,1 & 55,5 & 1\,276 \\
+    2022 & 6\,736 & 1\,667 & 57,6 & 59,2 & 243 \\
+    2023 & 6\,947 & 1\,243 & 57,3 & 56,8 & 1\,321 \\
+    2024 & 8\,030 & 1\,846 & 59,5 & 57,2 & 715 \\
+    2025 & 8\,693 & 2\,078 & 59,8 & 53,2 & 1\,256 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\small Note : la part intérieure inclut la dette envers le FMI à partir de 2019.}
+\end{table}
+
+\subsection{Comparaison par année de pouvoir}
+
+Le tableau~\ref{tab:comp} rapporte chaque mesure à la durée exacte du pouvoir. Les emprunts bruts sont plus élevés sous Ibrahim Traoré, avec ou sans correction de l'inflation. L'écart se réduit nettement en part du PIB. Pour la hausse nette, le résultat dépend de l'unité choisie.
+
+Le choix des années compte autant que la durée. Si l'on compare les trois dernières années pleines de Roch Kaboré (2019 à 2021) aux trois années pleines d'Ibrahim Traoré (2023 à 2025), les emprunts bruts sont presque égaux : 1\,697 contre 1\,723 milliards par an. En part du PIB, ils sont plus élevés sous Roch Kaboré (16,5~\% contre 12,1~\%), tout comme la hausse nette de la dette (887 contre 652 milliards par an).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Moyennes par année de pouvoir}
+  \label{tab:comp}
+  \begin{tabular}{lrr}
+    \toprule
+    Mesure & Roch Kaboré & Ibrahim Traoré \\
+    \midrule
+    Emprunts bruts (milliards FCFA) & 1\,081 & 1\,718 \\
+    Emprunts bruts (milliards FCFA de 2025) & 1\,322 & 1\,734 \\
+    Emprunts bruts (\% du PIB) & 11,0 & 12,3 \\
+    Prêts extérieurs signés (millions USD) & 805 & 1\,031 \\
+    \midrule
+    Hausse nette de la dette (milliards FCFA) & 633 & 660 \\
+    Hausse nette (milliards FCFA de 2025) & 775 & 662 \\
+    Hausse nette (\% du PIB) & 6,6 & 4,7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Prêts extérieurs signés}
+
+Les prêts extérieurs signés augmentent sous Roch Kaboré, de 494 millions de dollars en 2016 à 1\,276 millions en 2021 (figure~\ref{fig:prets}). Ils chutent à 243 millions en 2022, année de deux coups d'État. Ils remontent à 1\,321 millions en 2023 et à 1\,256 millions en 2025. Ces montants n'incluent pas les crédits du FMI, qui a approuvé un programme en 2018 et un autre en 2023 \citep{fmi2018,fmi2026}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{prets_signes.png}
+  \caption{Engagements de prêts extérieurs publics, 2016 à 2025}
+  \label{fig:prets}
+\end{figure}
+
+\section{Interprétation}
+
+\textbf{Le refinancement} explique l'essentiel de l'écart entre emprunts bruts et hausse nette. En 2023, l'État a remboursé 933 milliards de principal, soit 75~\% de ce qu'il a emprunté dans l'année. En 2021, cette part était de 39~\%. L'État emprunte surtout sur le marché régional de l'UEMOA. Selon les projections du Trésor pour fin 2024, la dette intérieure coûte 5,2~\% par an, pour une durée moyenne de 3,3 ans, contre 1,1~\% et 12,7 ans pour la dette extérieure \citep{sdmt2025}. Des emprunts courts doivent être renouvelés souvent, ce qui gonfle les emprunts bruts des années suivantes.
+
+\textbf{La sécurité} pèse sur les deux périodes. Les dépenses militaires passent en moyenne de 1,9~\% du PIB entre 2016 et 2021 à 3,9~\% entre 2023 et 2025 \citep{bm2026}. La pandémie de Covid-19 a aussi augmenté les besoins de financement en 2020 et 2021.
+
+\textbf{La croissance du PIB en valeur} allège le ratio récent. La dette passe de 57,2~\% du PIB en 2024 à 53,2~\% en 2025 selon le FMI, alors que l'encours augmente encore de 663 milliards de FCFA. Dans son rapport de juin 2026, le FMI donne 52,1~\% pour 2025 : ce chiffre est encore provisoire \citep{fmi2026}.
+
+\section{Limites}
+
+Ces moyennes décrivent deux périodes. Elles ne mesurent pas l'effet propre de chaque président, car la dette héritée, les chocs et les conditions de financement diffèrent.
+
+Certains chiffres restent à confirmer. Les données de 2024 et de 2025 viennent d'extraits des bulletins et d'articles de presse, car les documents complets n'étaient pas accessibles. Le Trésor a aussi révisé les emprunts de 2020 : la dernière valeur est retenue ici, et l'ancienne donnerait 1\,049 milliards par an pour Roch Kaboré au lieu de 1\,081.
+
+Les emprunts bruts comprennent les bons du Trésor, remboursés en moins d'un an. Ils mesurent donc aussi la fréquence des renouvellements. De plus, emprunts et remboursements publiés n'expliquent pas exactement la variation de l'encours : l'écart dépasse 100 milliards certaines années. La hausse nette, calculée directement sur l'encours, est la mesure la plus solide.
+
+Le sens des résultats résiste aux tests. Exclure 2022, l'attribuer en entier à Ibrahim Traoré, changer d'indice de prix ou faire varier la dette de 2015 entre 30 et 32,5~\% du PIB ne modifie pas la conclusion en part du PIB. En valeur, la hausse nette des deux périodes reste trop proche pour désigner un vainqueur.
+
+\section{Le discours du \og sans crédit \fg{} face aux chiffres}
+
+Certains partisans du pouvoir affirment que le Burkina Faso avance désormais sans crédit. Cette affirmation est fausse, et elle montre une méconnaissance des finances publiques du pays. \textbf{Le régime d'Ibrahim Traoré emprunte}, et les documents officiels de l'État le montrent :
+
+\begin{itemize}
+  \item l'État a emprunté 1\,243 milliards de FCFA en 2023, 1\,846 milliards en 2024 et 2\,078 milliards en 2025 ;
+  \item la dette publique est passée de 6\,736 milliards fin 2022 à 8\,693 milliards fin 2025, soit près de 2\,000 milliards de plus ;
+  \item un programme de crédit a été conclu avec le FMI en septembre 2023, puis augmenté en 2026 \citep{fmi2026} ;
+  \item 1\,321 millions de dollars de prêts extérieurs ont été signés en 2023, et 1\,256 millions en 2025 \citep{bm2026}.
+\end{itemize}
+
+L'idée d'un refus des prêts du FMI et de la Banque mondiale a d'ailleurs déjà été vérifiée et jugée fausse \citep{dubawa}. La confusion vient peut-être de la place croissante de la dette intérieure. Emprunter sur le marché régional reste pourtant un crédit, avec des intérêts plus élevés et des délais plus courts.
+
+Emprunter n'est pas une faute en soi : presque tous les États le font, et le pouvoir précédent le faisait aussi. Le vrai débat porte sur l'usage de cet argent, son coût et la capacité à le rembourser. Il ne peut pas avoir lieu si l'on nie l'existence du crédit.
+
+\section{Conclusion}
+
+Ibrahim Traoré est celui sous lequel l'État a le plus emprunté par année de pouvoir. Roch Kaboré est celui sous lequel la dette a le plus augmenté par rapport à la taille de l'économie. À la fin du pouvoir de Roch Kaboré, le rythme d'emprunt était déjà celui observé sous Ibrahim Traoré. Présenter une seule de ces mesures donnerait une image incomplète. Une chose est certaine : les deux pouvoirs ont eu recours au crédit, et dire que le pays s'en passe aujourd'hui est contraire aux chiffres.
+
+\begin{thebibliography}{9}\small
+\bibitem[Banque mondiale(2026)]{bm2026}
+Banque mondiale (2026). \textit{International Debt Statistics} et \textit{World Development Indicators}, Burkina Faso. Données consultées le 28 décembre 2026.
+
+\bibitem[Dubawa(s.~d.)]{dubawa}
+Dubawa (s.~d.). \textit{False! Burkina Faso's President Ibrahim Traoré has not rejected loans from the World Bank}. Vérification en ligne, \href{https://dubawa.org/false-burkina-fasos-president-ibrahim-traore-has-not-rejected-loans-from-the-world-bank/}{dubawa.org}.
+
+\bibitem[FMI(2018)]{fmi2018}
+Fonds monétaire international (2018). \textit{IMF Executive Board Approves New US\$157.6 Million ECF Arrangement for Burkina Faso}. Communiqué du 14 mars 2018.
+
+\bibitem[FMI(2026a)]{fmi2026}
+Fonds monétaire international (2026a). \textit{Burkina Faso}. Country Report No. 26/207.
+
+\bibitem[FMI(2026b)]{fmi2026weo}
+Fonds monétaire international (2026b). \textit{IMF DataMapper}, Burkina Faso. Données consultées le 28 décembre 2026.
+
+\bibitem[Trésor(2022)]{tresor2022}
+Direction générale du Trésor et de la comptabilité publique (2022). \textit{Bulletin statistique de la dette publique}, n\up{o}~1-2022. Burkina Faso.
+
+\bibitem[Trésor(2024)]{tresor2024}
+Direction générale du Trésor et de la comptabilité publique (2024). \textit{Bulletin statistique de la dette publique}, n\up{o}~1-2024 et 3-2024. Burkina Faso.
+
+\bibitem[Trésor(2025a)]{tresor2025}
+Direction générale du Trésor et de la comptabilité publique (2025a). \textit{Bulletin statistique de la dette publique}, n\up{o}~1-2025. Burkina Faso. Consulté par extraits.
+
+\bibitem[Trésor(2026)]{tresor2026}
+Direction générale du Trésor et de la comptabilité publique (2026). \textit{Bulletin statistique de la dette publique}, mars 2026. Burkina Faso. Consulté par extraits.
+
+\bibitem[Trésor(2025b)]{sdmt2025}
+Ministère de l'Économie et des Finances (2025b). \textit{Stratégie de gestion de la dette à moyen terme 2025-2027}. Burkina Faso.
+\end{thebibliography}
+
+\end{document}
